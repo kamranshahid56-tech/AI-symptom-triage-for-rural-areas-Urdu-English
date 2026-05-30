@@ -5,7 +5,7 @@ if __name__ == "__main__":
     print("Initializing RAG system...")
     
     try:
-        from rag import build_knowledge_base, search
+        from src.core import build_knowledge_base, search
         
         print("✓ Imports successful")
         print("\nBuilding knowledge base from data/...")

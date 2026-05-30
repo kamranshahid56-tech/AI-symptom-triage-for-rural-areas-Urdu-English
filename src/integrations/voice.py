@@ -1,13 +1,9 @@
-#Whisper audio transcription
-# voice.py
+# Whisper audio transcription
 import whisper
 import requests
 import os
 import tempfile
 from dotenv import load_dotenv
-
-
-
 
 load_dotenv()
 

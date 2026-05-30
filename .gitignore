@@ -52,13 +52,23 @@ venv.bak/
 htmlcov/
 
 # Data and temporary files
-data/
+logs/
 *.ogg
 *.wav
 *.mp3
 temp/
 tmp/
 *.log
+
+# Local binaries
+ngrok.exe
+
+# Generated markdown documentation
+MIGRATION.md
+MODULARIZATION_COMPLETE.md
+README_NEW_STRUCTURE.md
+STRUCTURE.md
+VERIFICATION_CHECKLIST.md
 
 # Redis
 dump.rdb

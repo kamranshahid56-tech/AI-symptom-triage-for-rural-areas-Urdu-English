@@ -1,7 +1,5 @@
-#Emergency detection, guardrails
-# safety.py
-
-# Emergency keywords in Urdu, Roman Urdu, and English
+# Emergency detection, guardrails
+# Safety keywords in Urdu, Roman Urdu, and English
 # Covers voice transcription variations and common typos
 EMERGENCY_KEYWORDS = [
     # Urdu script
@@ -61,5 +59,5 @@ if __name__ == "__main__":
     print("\nTesting emergency detection:")
     for text, expected in tests:
         result = is_emergency(text)
-        status = "✓" if result == expected else "✗"
-        print(f"  {status} '{text}' → {result} (expected {expected})")
+        status = "[OK]" if result == expected else "[FAIL]"
+        print(f"  {status} '{text}' -> {result} (expected {expected})")

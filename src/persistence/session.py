@@ -1,5 +1,4 @@
-#Redis conversation memory
-# session.py
+# Redis conversation memory
 import redis
 import json
 import os
@@ -80,6 +79,6 @@ def mark_message_processed(msg_id: str, ttl: int = 3600):
 # Test Redis connection on import
 try:
     r.ping()
-    print("✓ Redis connected")
+    print("[OK] Redis connected")
 except Exception as e:
-    print(f"✗ Redis connection failed: {e}")
+    print(f"[WARN] Redis connection failed: {e}")

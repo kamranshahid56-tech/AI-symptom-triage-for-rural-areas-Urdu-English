@@ -1,4 +1,4 @@
-#ChromaDB search, knowledge base
+# ChromaDB search, knowledge base
 import os
 from pathlib import Path
 import chromadb
@@ -97,5 +97,4 @@ def search(query):
     if results['documents'] and results['documents'][0]:
         return "\n---\n".join(results['documents'][0])
     else:
-        return "No relevant documents found"    
-    
+        return "No relevant documents found"

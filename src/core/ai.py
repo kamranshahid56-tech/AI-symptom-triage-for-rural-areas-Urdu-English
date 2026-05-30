@@ -1,5 +1,4 @@
-#Ollama calls, prompt building
-# ai.py
+# Ollama calls, prompt building
 import requests
 import json
 import os
@@ -99,31 +98,8 @@ def get_ai_response(
         print(f"  ✓ AI response generated ({len(result)} chars)")
         return result
 
-    except requests.exceptions.Timeout:
-        print("  ✗ Ollama timeout — model may still be loading")
-        return ("Mujhe jawab banane mein thodi dair lag rahi hai. "
-                "Meherbani karke dobara message karein.\n\n"
-                "Agar yeh emergency hai toh ABHI 1122 call karein.")
-
-    except Exception as e:
-        print(f"  ✗ Ollama error: {e}")
-        return ("Abhi technical masla hai. "
-                "Agar zaroorat ho toh apne qareeb BHU jaayein.\n\n"
-                "_Yeh sirf informational guidance hai, doctor ka mutabadil nahi._")
-
-
-# ── Direct test ──────────────────────────────────────────────
-if __name__ == "__main__":
-    print("\nTesting Ollama connection...\n")
-
-    test_history = []
-    test_message = "Mujhe 2 din se tez bukhaar hai aur sar mein dard hai"
-
-    print(f"User: {test_message}\n")
-    response = get_ai_response(
-        phone="test",
-        user_message=test_message,
-        history=test_history
-    )
-    print(f"Bot:\n{response}")
-    print("\n✓ If you see a proper Urdu/Roman Urdu response above — ai.py is working!")
+    except requests.exceptions.RequestException as e:
+        print(f"✗ Ollama error: {e}")
+        return (f"Maafi — AI service abhi available nahi hai.\n"
+                f"Dobara try karein ya 1122 call karein.\n\n")
+        

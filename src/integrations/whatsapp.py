@@ -1,5 +1,4 @@
-#Send messages via Meta API
-# whatsapp.py
+# Send messages via Meta API
 import requests
 import os
 from dotenv import load_dotenv
@@ -47,14 +46,3 @@ def extract_phone(wa_from: str) -> str:
     This helper future-proofs if format changes.
     """
     return wa_from.replace("+", "").strip()
-
-
-# Quick test — run this file directly to verify sending works
-if __name__ == "__main__":
-    import sys
-    test_number = input("Enter your WhatsApp number (e.g. 923001234567): ")
-    success = send_text(test_number, "✅ triage-bot is connected and working!")
-    if success:
-        print("Check your WhatsApp — you should have received a message.")
-    else:
-        print("Something went wrong — check your .env values.")
